@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>arXiv CS Daily</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-bg: #f8f9fa;
+            --dark-text: #2c3e50;
+            --light-text: #ecf0f1;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark-text);
+            padding-bottom: 2rem;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .category-nav {
+            background-color: var(--light-bg);
+            border-bottom: 1px solid #dee2e6;
+            margin-bottom: 2rem;
+        }
+        
+        .category-btn {
+            border-radius: 0;
+            border: none;
+            padding: 0.75rem 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .category-btn.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .category-btn:hover:not(.active) {
+            background-color: #e9ecef;
+        }
+        
+        .paper-card {
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e9ecef;
+            overflow: hidden;
+        }
+        
+        .paper-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .paper-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+        
+        .paper-body {
+            padding: 1rem;
+        }
+        
+        .paper-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .paper-title a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .paper-title a:hover {
+            text-decoration: underline;
+        }
+        
+        .paper-meta {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-bottom: 0.75rem;
+        }
+        
+        .paper-category {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .timestamp {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .category-btn {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.85rem;
+            }
+            
+            .paper-title {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-robot me-2"></i>arXiv CS Daily</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Navigation -->
+    <div class="category-nav">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-center">
+                <button class="category-btn active" data-category="all">All Papers</button>
+                <button class="category-btn" data-category="cs.AI">AI</button>
+                <button class="category-btn" data-category="cs.LG">Learning</button>
+                <button class="category-btn" data-category="cs.CL">Computation</button>
+                <button class="category-btn" data-category="cs.CV">Vision</button>
+                <button class="category-btn" data-category="cs.SY">Systems</button>
+                <button class="category-btn" data-category="cs.IT">Information</button>
+                <button class="category-btn" data-category="cs.HC">Human-Comp</button>
+                <button class="category-btn" data-category="cs.NE">Neural</button>
+                <button class="category-btn" data-category="cs.RO">Robotics</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h2 class="section-title">Latest Computer Science Papers</h2>
+        
+        <div id="papers-container" class="row">
+            <!-- Papers will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>arXiv CS Daily &copy; 2023 | Updated daily with the latest computer science preprints</p>
+            <p>Data sourced from arXiv.org</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample paper data
+        const papers = [
+            {
+                id: 1,
+                title: "Attention Is All You Need: Transformers for Language Understanding",
+                authors: ["Ashish Vaswani", "Noam Shazeer", "Niki Parmar", "Jakob Uszkoreit"],
+                affiliation: "Google Research",
+                category: "cs.CL",
+                timestamp: "2023-10-15T08:30:00Z",
+                pdf_url: "#"
+            },
+            {
+                id: 2,
+                title: "Deep Reinforcement Learning for Autonomous Driving",
+                authors: ["John Smith", "Emily Johnson"],
+                affiliation: "MIT Computer Science",
+                category: "cs.RO",
+                timestamp: "2023-10-15T07:15:00Z",
+                pdf_url: "#"
+            },
+            {
+                id: 3,
+                title: "Neural Architecture Search with Reinforcement Learning",
+                authors: ["Michael Chen", "Sarah Williams"],
+                affiliation: "Stanford AI Lab",
+                category: "cs.LG",
+                timestamp: "2023-10-15T06:45:00Z",
+                pdf_url: "#"
+            },
+            {
+                id: 4,
+                title: "Real-Time Semantic Segmentation for Autonomous Vehicles",
+                authors: ["David Brown", "Lisa Davis"],
+                affiliation: "University of California",
+                category: "cs.CV",
+                timestamp: "2023-10-15T05:20:00Z",
+                pdf_url: "#"
+            },
+            {
+                id: 5,
+                title: "Secure Multi-Party Computation in Cloud Environments",
+                authors: ["Robert Wilson", "Jennifer Lee"],
+                affiliation: "Harvard University",
+                category: "cs.CR",
+                timestamp: "2023-10-15T04:10:00Z",
+                pdf_url: "#"
+            },
+            {
+                id: 6,
+                title: "Quantum Machine Learning Algorithms",
+                authors: ["Thomas Anderson", "Patricia Taylor"],
+                affiliation: "IBM Quantum Research",
+                category: "cs.LG",
+                timestamp: "2023-10-15T03:30:00Z",
+                pdf_url: "#"
+            }
+        ];
+
+        // Format timestamp
+        function formatTimestamp(timestamp) {
+            const date = new Date(timestamp);
+            return date.toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Render papers
+        function renderPapers(papersToRender) {
+            const container = document.getElementById('papers-container');
+            container.innerHTML = '';
+
+            papersToRender.forEach(paper => {
+                const paperElement = document.createElement('div');
+                paperElement.className = 'col-md-6 col-lg-4';
+                paperElement.innerHTML = `
+                    <div class="paper-card">
+                        <div class="paper-header">
+                            <span class="paper-category">${paper.category}</span>
+                        </div>
+                        <div class="paper-body">
+                            <h5 class="paper-title">
+                                <a href="#" onclick="viewPaper(${paper.id})">${paper.title}</a>
+                            </h5>
+                            <div class="paper-meta">
+                                <div><strong>Authors:</strong> ${paper.authors.join(', ')}</div>
+                                <div><strong>Affiliation:</strong> ${paper.affiliation}</div>
+                                <div class="timestamp"><strong>Submitted:</strong> ${formatTimestamp(paper.timestamp)}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(paperElement);
+            });
+        }
+
+        // Filter papers by category
+        function filterPapers(category) {
+            if (category === 'all') {
+                renderPapers(papers);
+            } else {
+                const filtered = papers.filter(paper => paper.category === category);
+                renderPapers(filtered);
+            }
+        }
+
+        // View paper details
+        function viewPaper(id) {
+            alert(`Viewing paper details for ID: ${id}\nIn a real implementation, this would navigate to the paper detail page.`);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set up category buttons
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Filter papers
+                    const category = button.getAttribute('data-category');
+                    filterPapers(category);
+                });
+            });
+
+            // Initial render
+            renderPapers(papers);
+        });
+    </script>
+</body>
+</html>

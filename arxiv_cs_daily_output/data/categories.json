@@ -1,0 +1,54 @@
+{
+  "categories": [
+    {
+      "id": "cs.AI",
+      "title": "Artificial Intelligence",
+      "description": "Machine learning, neural networks, robotics, and cognitive systems"
+    },
+    {
+      "id": "cs.CV",
+      "title": "Computer Vision",
+      "description": "Image processing, pattern recognition, and visual understanding"
+    },
+    {
+      "id": "cs.LG",
+      "title": "Machine Learning",
+      "description": "Algorithms, statistical models, and learning systems"
+    },
+    {
+      "id": "cs.CL",
+      "title": "Computation and Language",
+      "description": "Natural language processing and computational linguistics"
+    },
+    {
+      "id": "cs.NE",
+      "title": "Neural and Evolutionary Computing",
+      "description": "Neural networks, evolutionary algorithms, and bio-inspired computing"
+    },
+    {
+      "id": "cs.SY",
+      "title": "Systems and Control",
+      "description": "Control theory, systems engineering, and automation"
+    },
+    {
+      "id": "cs.TH",
+      "title": "Theory of Computing",
+      "description": "Algorithms, complexity theory, and computational foundations"
+    },
+    {
+      "id": "cs.IT",
+      "title": "Information Theory",
+      "description": "Data compression, error correction, and information measures"
+    },
+    {
+      "id": "cs.HC",
+      "title": "Human-Computer Interaction",
+      "description": "User interfaces, interaction design, and usability"
+    },
+    {
+      "id": "cs.SE",
+      "title": "Software Engineering",
+      "description": "Programming languages, software development, and testing"
+    }
+  ]
+}
